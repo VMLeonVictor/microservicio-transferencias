@@ -28,6 +28,10 @@ public class Cuenta {
 		this.saldo = saldo;
 	}
 
+	public Cuenta() {
+		// TODO Auto-generated constructor stub
+	}
+
 	public Long getId() {
 		return id;
 	}

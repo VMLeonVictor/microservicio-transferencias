@@ -1,4 +1,4 @@
-package Microservicio.Transferencias;
+package com.banco.transferencias;
 
 import org.springframework.boot.test.context.TestConfiguration;
 

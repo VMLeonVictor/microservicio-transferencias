@@ -27,6 +27,10 @@ public class TransferenciaService {
     	Cuenta origen = cuentaRepository.findByNumeroCuenta(request.getCuentaOrigen()).orElseThrow(() ->new RuntimeException("Cuenta Origen no encontrada"));
     	Cuenta destino = cuentaRepository.findByNumeroCuenta(request.getCuentaDestino()).orElseThrow(() ->new RuntimeException("Cuenta Destino no encontrada"));
     	
+    	if (origen.getSaldo() < request.getMonto()) {
+    	    throw new IllegalArgumentException("Saldo insuficiente en cuenta origen");
+    	}
+    	
         //Validad limite diario
     	if (request.getMonto() > 100000) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
@@ -34,10 +38,10 @@ public class TransferenciaService {
         }
 
         //Calcular comision
-        double comision = request.getMonto() > 50000 ? request.getMonto() * 0.005 : 0;
-        origen.setSaldo(origen.getSaldo() - request.getMonto());
-        destino.setSaldo(destino.getSaldo() + request.getMonto());
-        
+    	double comision = request.getMonto() > 50000 ? request.getMonto() * 0.005 : 0;
+    	origen.setSaldo(origen.getSaldo() - request.getMonto() - comision);
+    	destino.setSaldo(destino.getSaldo() + request.getMonto());
+    	
         Transferencia transferencia = new Transferencia(
                 request.getCuentaOrigen(),
                 request.getCuentaDestino(),

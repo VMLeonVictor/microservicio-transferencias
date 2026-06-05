@@ -25,6 +25,10 @@ public class TransferenciaRequest implements Serializable{
 		this.clienteId = clienteId;
 	}
 
+	public TransferenciaRequest() {
+		// TODO Auto-generated constructor stub
+	}
+
 	public String getCuentaOrigen() {
 		return cuentaOrigen;
 	}

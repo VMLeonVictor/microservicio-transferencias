@@ -1,8 +1,7 @@
-package Microservicio.Transferencias;
+package com.banco.transferencias;
 
 import org.springframework.boot.SpringApplication;
 
-import com.banco.transferencias.TransferenciasApplication;
 
 public class TestTransferenciasApplication {
 

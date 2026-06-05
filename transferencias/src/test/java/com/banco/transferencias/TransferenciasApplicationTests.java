@@ -1,4 +1,4 @@
-package Microservicio.Transferencias;
+package com.banco.transferencias;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
